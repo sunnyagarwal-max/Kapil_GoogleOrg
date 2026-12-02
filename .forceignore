@@ -1,0 +1,53 @@
+# List files or directories below to ignore them when running force:source:push, force:source:pull, and force:source:status
+# More information: https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_exclude_source.htm
+#
+
+package.xml
+
+# LWC configuration files
+**/jsconfig.json
+**/.eslintrc.json
+
+# LWC Jest
+**/__tests__/**
+
+# >>> claude-review-deploy gate: managed automatically, do not edit >>>
+force-app/main/default/lwc/meetingConfiguration
+force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow
+force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml
+force-app/main/default/classes/MeetingTaskBatch.cls
+force-app/main/default/classes/MeetingTaskBatch.cls-meta.xml
+force-app/main/default/classes/MeetingNotesScheduler.cls
+force-app/main/default/classes/MeetingNotesScheduler.cls-meta.xml
+force-app/main/default/classes/GoogleOAuthCallbackController.cls
+force-app/main/default/classes/GoogleOAuthCallbackController.cls-meta.xml
+force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls
+force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls-meta.xml
+force-app/main/default/classes/GoogleAuth.cls
+force-app/main/default/classes/GoogleAuth.cls-meta.xml
+force-app/main/default/classes/GoogleAuthTest.cls
+force-app/main/default/classes/GoogleAuthTest.cls-meta.xml
+force-app/main/default/classes/GoogleCalendarServiceTest.cls
+force-app/main/default/classes/GoogleCalendarServiceTest.cls-meta.xml
+force-app/main/default/classes/GoogleGeminiService.cls
+force-app/main/default/classes/GoogleGeminiService.cls-meta.xml
+force-app/main/default/classes/GoogleGeminiServiceTest.cls
+force-app/main/default/classes/GoogleGeminiServiceTest.cls-meta.xml
+force-app/main/default/classes/GoogleHttpCalloutMock.cls
+force-app/main/default/classes/GoogleHttpCalloutMock.cls-meta.xml
+force-app/main/default/classes/MeetingNotesQueueable.cls
+force-app/main/default/classes/MeetingNotesQueueable.cls-meta.xml
+force-app/main/default/classes/MeetingNotesQueueableTest.cls
+force-app/main/default/classes/MeetingNotesQueueableTest.cls-meta.xml
+force-app/main/default/classes/MeetingNotesSchedulerTest.cls
+force-app/main/default/classes/MeetingNotesSchedulerTest.cls-meta.xml
+force-app/main/default/classes/MeetingTaskBatchTest.cls
+force-app/main/default/classes/MeetingTaskBatchTest.cls-meta.xml
+force-app/main/default/classes/MeetingTaskHelper.cls
+force-app/main/default/classes/MeetingTaskHelper.cls-meta.xml
+force-app/main/default/classes/MeetingTaskHelperTest.cls
+force-app/main/default/classes/MeetingTaskHelperTest.cls-meta.xml
+force-app/main/default/lwc/meetingNotes
+force-app/main/default/pages/GoogleOAuthCallback.page
+force-app/main/default/pages/GoogleOAuthCallback.page-meta.xml
+# <<< claude-review-deploy gate <<<

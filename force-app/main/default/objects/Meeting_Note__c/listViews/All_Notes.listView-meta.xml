@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>All_Notes</fullName>
+    <columns>NAME</columns>
+    <columns>Note_Label__c</columns>
+    <columns>Note_Id__c</columns>
+    <columns>LAST_UPDATE</columns>
+    <filterScope>Everything</filterScope>
+    <label>All Notes</label>
+</ListView>

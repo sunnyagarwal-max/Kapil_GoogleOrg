@@ -1,0 +1,183 @@
+:host .slds-card__body {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+    overflow: visible !important;
+}
+
+:host .slds-card__header {
+    overflow: visible !important;
+}
+
+.slds-card__body_inner {
+    width: 100%;
+    overflow: visible !important; 
+    padding: 0 1rem 1rem 1rem;
+}
+
+.filter-toolbar {
+    background: white;
+    padding: 8px 30px;
+    border: 1px solid #dddbda;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.slds-col_bump-left {
+    margin-left: auto !important;
+}
+
+.scrollable-container {
+    max-height: 500px; 
+    height: 700px;
+    overflow-y: auto !important; 
+    overflow-x: visible !important; 
+    position: relative;
+    display: block;
+    border-bottom: 1px solid #dddbda;
+}
+
+
+.meeting-tasks-scroll-area {
+    max-height: 250px;
+    height: 240px;
+    overflow-y: auto;
+    overflow-x: visible;
+    position: relative;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border-bottom: 1px solid #dddbda;
+    overflow: visible !important;
+    position: relative;
+}
+
+
+.task-item lightning-button, 
+.task-item lightning-button-icon,
+.task-item .slds-button {
+    position: relative;
+    z-index: 0 !important;
+}
+
+.task-text-container {
+    flex: 1;
+    min-width: 0; 
+    padding-right: 15px;
+}
+
+.task-text {
+    white-space: normal; 
+    word-break: break-all;
+    display: block;
+    line-height: 1.5;
+}
+
+.fixed-width-button {
+    display: inline-block;
+    min-width: 140px;
+}
+
+.fixed-width-button :host button {
+    justify-content: space-between;
+    width: 100%;
+}
+
+.custom-white-popover {
+    position: absolute;
+    top: 50px !important;
+    left: 50%;
+    transform: translateX(-90%) translateY(-10px);
+    width: 280px;
+    background: white;
+    border: 1px solid #dddbda;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    z-index: 10000 !important; 
+}
+
+
+.custom-white-popover.slds-nubbin_bottom:after,
+.custom-white-popover.slds-nubbin_bottom:before {
+    display: none !important;
+}
+
+.meeting-node {
+    margin: 0.25rem 0 !important;
+    width: 100%;
+    overflow: visible !important; 
+    position: relative;
+    z-index: 1;
+}
+
+.task-item:focus-within {
+    z-index: 9999 !important;
+}
+
+.slds-shrink-none {
+    flex-shrink: 0 !important;
+}
+
+.icon-padded-combobox {
+    --slds-c-input-spacing-horizontal-start: 35px;
+}
+
+.task-text-edit-area :host textarea {
+    min-height: 2rem;
+    height: auto;
+    word-break: break-word;
+}
+
+.custom-bulk-popover {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    z-index: 10001;
+    width: 250px;
+    background: white;
+    border: 1px solid #dddbda;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    left: auto;
+}
+
+.custom-user-list {
+    max-height: 180px; 
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    display: block;
+    width: 100%;
+}
+
+.cursor-pointer {
+    padding: 0.4rem 0.5rem !important;
+}
+
+.custom-user-list .slds-listbox__item {
+    padding: 2px 0;
+}
+
+.custom-user-list .slds-media {
+    padding: 0.5rem;
+    border-radius: 4px;
+}
+
+.custom-user-list::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-user-list::-webkit-scrollbar-thumb {
+    background: #c9c9c9;
+    border-radius: 10px;
+}
+
+.user-dropdown-list {
+    max-height: 200px;
+    overflow-y: auto !important;
+    border: 1px solid #dddbda;
+    background: white;
+    width: 100%;
+}

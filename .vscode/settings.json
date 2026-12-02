@@ -1,0 +1,14 @@
+{
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/.sf": true,
+    "**/.sfdx": true
+  },
+  "xml.preferences.showSchemaDocumentationType": "none",
+  "teamSync.repoUrl": "https://github.com/sunnyagarwal-max/myproject-team-sync.git",
+  "claudeCode.useCtrlEnterToSend": false,
+  "claudeCode.autosave": false,
+  "reviewDeploy.chatModel": "claude-opus-5-5",
+  "reviewDeploy.chatEffort": "xhigh"
+}

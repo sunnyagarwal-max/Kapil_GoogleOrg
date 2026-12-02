@@ -1,0 +1,341 @@
+:host .slds-card__body {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.google-card {
+    max-width: 900px;
+    margin: auto;
+    border-radius: 10px;
+}
+
+.drive-container,
+.page-container {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 16px 10px;
+    padding-top: 2px !important;
+}
+
+.drive-container {
+    height: 600px;
+}
+
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 4px;
+}
+
+.header-spacer {
+    flex: 1;
+}
+
+.user-email {
+    font-size: 13px;
+    color: #5f6368;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+    line-height: 1.1;
+    color: #202124;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #5f6368;
+    display: block;
+}
+
+.search-bar {
+    width: 100%;
+    max-width: 400px;
+}
+
+.search-bar-inline {
+    width: 100%;
+    max-width: 350px;
+    margin-left: 0;
+    --slds-c-input-spacing-vertical-start: 4px;
+    --slds-c-input-spacing-vertical-end: 4px;
+}
+
+.select-all-header {
+    padding: 8px 16px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+.checkbox-aligner {
+    width: 45px;
+    padding-left: 5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.logout-link {
+    color: #0176d3;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.logout-link:hover {
+    color: #014486;
+}
+
+.checkbox-aligner lightning-input {
+    margin: 0;
+    padding: 0;
+    --slds-c-checkbox-label-spacing: 0;
+}
+
+.select-all-header lightning-input {
+    --slds-c-checkbox-label-spacing: 12px;
+}
+
+.active-meeting {
+    border-left: 4px solid #2e844a;
+    background-color: #f3fcf4;
+}
+
+.active-meeting:hover {
+    background-color: #ebf7ed;
+}
+
+.title-left-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.action-button-compact {
+    --slds-c-button-line-height: 1.2;
+    --slds-c-button-font-size: 11px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.meeting-list-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.meeting-list {
+    height: 100%;
+    overflow-y: auto;
+}
+
+.meeting-row {
+    display: grid;
+    grid-template-columns: 40px 40px 1fr 30%;
+    align-items: center; 
+    padding: 8px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    border-left: 4px solid transparent; 
+}
+
+.meeting-row:hover {
+    background: #f8f9fa;
+}
+
+.checkbox-col lightning-input {
+    --slds-c-checkbox-mark-color-foreground: white;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+}
+
+.checkbox-col, 
+.icon-col {
+    width: 40px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.icon-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+}
+
+.meeting-info-group {
+    display: flex;
+    flex-direction: column;
+    padding-left: 12px;
+}
+
+.meeting-title-row {
+    display: flex;
+    align-items: center;      
+    justify-content: space-between; 
+    width: 100%;
+    gap: 16px;                
+}
+
+.title-left-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;                  
+    min-width: 0;            
+}
+
+.meeting-title {
+    font-weight: 500;
+    font-size: 14px;
+    color: #202124;
+    white-space: nowrap;       
+    overflow: hidden;          
+    text-overflow: ellipsis;  
+}
+
+.controls-inline-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0; 
+    justify-content: flex-start;
+    height: auto;     
+}
+
+.toggle-wrapper {
+    flex-shrink: 0;
+    display: flex;
+    //align-items: center;
+    margin-top: 14px;
+    justify-content: center;
+}
+
+.status-wrapper {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.date-range-inline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 4px;
+    animation: slideIn 0.2s ease-out;
+}
+
+.date-range-inline lightning-input {
+    width: 135px;
+}
+
+.date-separator {
+    font-size: 12px;
+    color: #70757a;
+    font-weight: 600;
+}
+
+.meeting-meta {
+    font-size: 13px;
+    color: #70757a;
+    margin-top: 2px;
+    font-weight: 400;
+}
+
+.g-icon {
+    width: 24px;
+    height: 24px;
+    background: #4285f4;
+    color: white;
+    font-weight: bold;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    margin-right: auto;
+}
+
+.duration-inline {
+    font-size: 12px;
+    color: #5f6368;
+    background: #f1f3f4;
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.recurring-tag {
+    background: #e8f0fe;
+    color: #1967d2;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+}
+
+.auth-box {
+    margin-top: 1rem;
+    padding: 1.2rem;
+    border: 1px solid #d8dde6;
+    border-radius: 6px;
+    background: #f7f9fb;
+}
+
+.google-btn-container {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.google-note {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 0.5rem;
+}
+
+.permission-box {
+    background: #f1f3f4;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.footer-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 4px;
+}
+
+.empty-state {
+    color: #5f6368;
+    padding: 20px 0;
+    text-align: center;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.google-static-icon {
+    width: 24px;
+    height: 24px;
+    display: block;
+    object-fit: contain;
+}

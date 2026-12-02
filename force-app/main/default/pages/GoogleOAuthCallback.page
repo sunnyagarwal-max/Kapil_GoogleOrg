@@ -1,0 +1,20 @@
+<apex:page controller="GoogleOAuthCallbackController" action="{!handleCallback}" showHeader="false" sidebar="false">
+    <div style="font-family:Arial; text-align:center; margin-top:40px;">
+        <h2>{!message}</h2>
+        <p>You will be redirected shortly...</p>
+    </div>
+
+    <script>
+        // Use the dynamically generated URL from the controller
+        const targetUrl = "{!targetUrl}";
+        
+        setTimeout(function() {
+            if (targetUrl) {
+                window.location.href = targetUrl;
+            } else {
+                // Fallback to home if URL generation fails
+                window.location.href = '/';
+            }
+        }, 3000);
+    </script>
+</apex:page>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>Auto Task via Google Meeting</label>
+    <navType>Standard</navType>
+    <tabs>Meeting_Selection_Configuration</tabs>
+    <tabs>Meeting_Task_Selection_Dashboard</tabs>
+    <tabs>Meeting_Configuration__c</tabs>
+    <tabs>Meeting_Note__c</tabs>
+    <tabs>Meeting_Task__c</tabs>
+    <tabs>Meeting_Log__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>Auto_Task_via_Google_Meeting_UtilityBar</utilityBar>
+</CustomApplication>

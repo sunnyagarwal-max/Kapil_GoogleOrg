@@ -1,0 +1,218 @@
+<template>
+    <lightning-card class="google-card">
+        <div class="slds-card__body slds-card__body_inner">
+            <div class="slds-p-vertical_medium">
+                <div class="slds-grid slds-grid_vertical-align-center filter-toolbar">
+                    <div class="slds-m-right_small slds-shrink-none">
+                        <lightning-input type="checkbox" 
+                                         variant="label-hidden" 
+                                         onchange={handleSelectAllTasks} 
+                                         checked={isAllSelected}>
+                                        </lightning-input>
+                    </div>
+
+                    <div class="slds-m-right_x-small slds-shrink-none" style="width: 180px;">
+                        <lightning-combobox name="meetingFilter" 
+                                            variant="label-hidden" 
+                                            value={selectedMeetingFilter} 
+                                            options={meetingOptions} 
+                                            onchange={handleMeetingFilterChange}>
+                                        </lightning-combobox>
+                    </div>
+                    
+                    <template if:true={canViewAll}>
+                    <div class="slds-m-right_x-small slds-shrink-none" style="width: 180px;">
+                        <lightning-combobox 
+                            name="userFilter" 
+                            variant="label-hidden" 
+                            value={selectedUserFilter} 
+                            options={userFilterOptions} 
+                            onchange={handleUserFilterChange}>
+                        </lightning-combobox>
+                    </div>
+                    </template>
+
+                    <div class="slds-col" style="max-width: 300px;">
+                        <lightning-input type="search" 
+                            variant="label-hidden" 
+                            placeholder="Search tasks..." 
+                            value={reviewSearchKey} 
+                            onchange={handleReviewSearch}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="slds-col_bump-left slds-grid slds-grid_vertical-align-center">
+                        
+                        <lightning-button-icon 
+                            icon-name="utility:refresh" 
+                            variant="border-filled" 
+                            alternative-text="Refresh Data" 
+                            title="Refresh Data" 
+                            onclick={handleRefresh}
+                            class="slds-m-right_small">
+                        </lightning-button-icon>
+
+                        <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-relative slds-m-right_small">
+                            <lightning-button 
+                                label="Bulk Assign" 
+                                icon-name="utility:user" 
+                                onclick={handleOpenBulkAssign} 
+                                disabled={isBulkActionDisabled}>
+                            </lightning-button>
+
+                            <template if:true={showBulkAssignMenu}>
+                                <section class="slds-popover slds-nubbin_top-right custom-bulk-popover" role="dialog" style="position: absolute; right: 0; top: 40px; z-index: 9999; width: 250px;">
+                                    <div class="slds-popover__body slds-p-around_x-small">
+                                        <lightning-input type="search" variant="label-hidden" placeholder="Search user..." onchange={handleUserSearch} value={userSearchKey} autofocus></lightning-input>
+                                        <ul class="slds-listbox slds-listbox_vertical slds-m-top_x-small user-dropdown-list">
+                                            <template for:each={allUsers} for:item="user">
+                                                <li key={user.Id} class="slds-listbox__item" onclick={handleBulkAssignSelection} data-userid={user.Id}>
+                                                    <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_center">
+                                                        <span class="slds-truncate">{user.Name}</span>
+                                                    </div>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </section>
+                            </template>
+                        </div>
+
+                        <lightning-button label="Bulk Approve" variant="brand" icon-name="utility:check" onclick={handleBulkApprove} disabled={isBulkActionDisabled} class="slds-m-right_x-small"></lightning-button>
+                        <lightning-button label="Bulk Reject" variant="neutral" icon-name="utility:close" onclick={handleBulkReject} disabled={isBulkActionDisabled}></lightning-button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scrollable-container">
+                <template if:true={filteredReviewList.length}>
+                <template for:each={filteredReviewList} for:item="m">
+                    <div key={m.id} class="slds-m-bottom_small slds-box slds-theme_default meeting-node">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-p-around_x-small cursor-pointer" onclick={toggleNotesVisibility} data-id={m.id}>
+                            <lightning-icon icon-name={m.toggleIcon} size="x-small" class="slds-m-right_small"></lightning-icon>
+                            <div class="slds-col">
+                                <span class="slds-text-heading_small"><strong>{m.summary}</strong></span>
+                                <span class="slds-badge slds-m-left_medium">{m.notesCount} Task(s)</span>
+                            </div>
+                        </div>
+
+                        <div class="slds-is-relative">
+                            <template if:true={isLoading}>
+                                <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+                            </template>
+                        </div>
+
+                        <template if:true={m.isExpanded}>
+                            <div class="slds-p-horizontal_small slds-p-bottom_small meeting-tasks-scroll-area">
+                                <template for:each={m.instances} for:item="inst">
+                                    <template for:each={inst.notesList} for:item="task">
+                                        <div key={task.uid} class="task-item slds-grid slds-grid_vertical-align-center slds-p-vertical_x-small slds-border_bottom">
+                                            
+                                            <div class="slds-m-right_small slds-shrink-none">
+                                                <lightning-input type="checkbox" variant="label-hidden" checked={task.selected} data-uid={task.uid} data-meetingid={m.id} onchange={handleStepSelection}></lightning-input>
+                                            </div>
+                                            <lightning-icon icon-name="standard:task" size="x-small" class="slds-m-right_small slds-shrink-none"></lightning-icon>
+                                            
+                                            <div class="slds-col slds-p-horizontal_small" style="flex: 1; min-width: 0;">
+                                                <template if:true={task.isEditing}>
+                                                    <lightning-textarea variant="label-hidden" value={task.text} data-uid={task.uid} data-meetingid={m.id} onchange={handleStepTextChange}></lightning-textarea>
+                                                </template>
+                                                <template if:false={task.isEditing}>
+                                                    <span class="slds-text-body_regular" style="word-break: break-all; display: block;">{task.text}</span>
+                                                </template>
+                                            </div>
+
+                                            <div class="slds-col_bump-left slds-grid slds-grid_vertical-align-center slds-shrink-none">
+                                               <template if:true={task.isEditing}>
+                                                    <lightning-button-icon 
+                                                        icon-name="utility:check" 
+                                                        size="small" 
+                                                        variant="container" 
+                                                        onclick={handleSaveTask} 
+                                                        data-uid={task.uid} 
+                                                        data-meetingid={m.id} 
+                                                        title="Confirm Local Change"
+                                                        class="slds-m-right_xx-small custom-save-icon">
+                                                    </lightning-button-icon>
+                                                    <lightning-button-icon 
+                                                        icon-name="utility:close" 
+                                                        size="small" 
+                                                        variant="container" 
+                                                        onclick={toggleStepEdit} 
+                                                        data-uid={task.uid} 
+                                                        data-meetingid={m.id} 
+                                                        title="Cancel and Revert"
+                                                        class="slds-m-right_x-small custom-cancel-icon">
+                                                    </lightning-button-icon>
+                                                </template>
+
+                                                <template if:false={task.isEditing}>
+                                                    <lightning-button-icon 
+                                                        icon-name="utility:edit" 
+                                                        size="small" 
+                                                        variant="bare" 
+                                                        onclick={toggleStepEdit} 
+                                                        data-uid={task.uid} 
+                                                        data-meetingid={m.id} 
+                                                        class="slds-m-right_x-small">
+                                                    </lightning-button-icon>
+                                                </template>
+                                                <div class="slds-m-right_x-small slds-text-color_weak slds-text-body_small">
+                                                    {task.date}
+                                                </div>
+
+                                                <div class="slds-dropdown-trigger slds-dropdown-trigger_click slds-is-relative slds-m-right_x-small">
+                                                    <lightning-button 
+                                                        label={task.assignedUserName} 
+                                                        icon-name="utility:user" 
+                                                        onclick={handleOpenLookup} 
+                                                        data-uid={task.uid} 
+                                                        disabled={task.isNotSelected} 
+                                                        variant="neutral" 
+                                                        style="min-width: 130px;">
+                                                    </lightning-button>
+
+                                                    <template if:true={task.showUserResults}>
+                                                        <section class="slds-popover slds-nubbin_top-right custom-white-popover" role="dialog">
+                                                            <div class="slds-popover__body slds-p-around_small">
+                                                                <div class="slds-form-element slds-m-bottom_x-small">
+                                                                    <div class="slds-form-element__control slds-input-has-icon slds-input-has-icon_left">
+                                                                        <lightning-icon icon-name="utility:search" size="x-small" class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default"></lightning-icon>
+                                                                        <lightning-input type="search" variant="label-hidden" placeholder="Search..." data-uid={task.uid} onchange={handleUserSearch} autofocus></lightning-input>
+                                                                    </div>
+                                                                </div>
+                                                                <ul class="slds-listbox slds-listbox_vertical custom-user-list">
+                                                                    <template for:each={allUsers} for:item="user">
+                                                                        <li key={user.Id} class="slds-listbox__item" onclick={handleAssignUser} data-userid={user.Id} data-taskuid={task.uid}>
+                                                                            <div class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_center">
+                                                                                <span class="slds-truncate" style="color: black !important;">{user.Name}</span>
+                                                                            </div>
+                                                                        </li>
+                                                                    </template>
+                                                                </ul>
+                                                            </div>
+                                                        </section>
+                                                    </template>
+                                                </div>
+                                                <lightning-button label="Approve" variant="brand" size="small" onclick={handleIndividualApprove} data-uid={task.uid} data-meetingid={m.id} disabled={task.isNotSelected}></lightning-button>
+                                                <lightning-button class="slds-m-left_x-small" label="Reject" variant="neutral" size="small" onclick={handleIndividualReject} data-uid={task.uid} data-meetingid={m.id} disabled={task.isNotSelected}></lightning-button>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </template>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                </template>
+                <template if:false={filteredReviewList.length}>
+                    <div class="slds-illustration slds-illustration_small slds-m-top_large">
+                        <div class="slds-text-longform slds-align_absolute-center">
+                            <h3 class="slds-text-heading_medium slds-text-color_weak">No meetings task found.</h3>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

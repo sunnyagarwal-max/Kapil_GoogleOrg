@@ -1,0 +1,561 @@
+{
+  "version": 2,
+  "blocked": {
+    "force-app/main/default/lwc/meetingConfiguration": {
+      "name": "meetingConfiguration",
+      "type": "LightningComponentBundle",
+      "paths": [
+        "force-app/main/default/lwc/meetingConfiguration"
+      ],
+      "reviewedAt": "2026-11-26T07:08:47.142Z",
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "OAuth authorization code consumed without validating the 'state' parameter",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.js",
+          "line": 53
+        },
+        {
+          "severity": "medium",
+          "title": "Error object passed as toast variant; real error message is hidden",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.js",
+          "line": 464
+        },
+        {
+          "severity": "medium",
+          "title": "loadMeetings does not return its promise, so the spinner hides early after save",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.js",
+          "line": 146
+        },
+        {
+          "severity": "medium",
+          "title": "Select All changes hidden (filtered-out) meetings",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.js",
+          "line": 295
+        },
+        {
+          "severity": "medium",
+          "title": "Missing end date passes validation for recurring meetings",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.js",
+          "line": 489
+        },
+        {
+          "severity": "medium",
+          "title": "Logout does not clear meeting data or selections from the previous account",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.js",
+          "line": 89
+        },
+        {
+          "severity": "medium",
+          "title": "Meetings are grouped by title instead of recurring series ID",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.js",
+          "line": 194
+        },
+        {
+          "severity": "medium",
+          "title": "Logout is a clickable <span> and can't be reached by keyboard",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.html",
+          "line": 34
+        },
+        {
+          "severity": "medium",
+          "title": "Select-all checkbox has no label",
+          "file": "force-app/main/default/lwc/meetingConfiguration/meetingConfiguration.html",
+          "line": 40
+        }
+      ]
+    },
+    "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow": {
+      "name": "Meeting_Task_After_Save_Flow",
+      "type": "",
+      "paths": [
+        "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow",
+        "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml"
+      ],
+      "reviewedAt": "2026-11-26T07:13:54.854Z",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "No fault path on Create_Task_Record",
+          "file": "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml",
+          "line": 61
+        },
+        {
+          "severity": "high",
+          "title": "Task Subject can exceed 255 characters",
+          "file": "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml",
+          "line": 87
+        },
+        {
+          "severity": "medium",
+          "title": "DateTime formula assigned to Date field ActivityDate",
+          "file": "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml",
+          "line": 37
+        },
+        {
+          "severity": "medium",
+          "title": "No null check on Assigned_To__c before setting Task OwnerId",
+          "file": "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml",
+          "line": 27
+        },
+        {
+          "severity": "medium",
+          "title": "Created Task is not related to the Meeting_Task__c record",
+          "file": "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml",
+          "line": 89
+        },
+        {
+          "severity": "medium",
+          "title": "No entry criteria on the record-triggered start element",
+          "file": "force-app/main/default/flows/Meeting_Task_After_Save_Flow.flow-meta.xml",
+          "line": 96
+        }
+      ]
+    },
+    "force-app/main/default/classes/MeetingTaskBatch.cls": {
+      "name": "MeetingTaskBatch",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskBatch.cls",
+        "force-app/main/default/classes/MeetingTaskBatch.cls-meta.xml"
+      ],
+      "reviewedAt": "2026-11-26T08:21:45.133Z",
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Class has no sharing keyword",
+          "file": "force-app/main/default/classes/MeetingTaskBatch.cls",
+          "line": 17
+        },
+        {
+          "severity": "medium",
+          "title": "Note ID added to the callout URL without encoding",
+          "file": "force-app/main/default/classes/MeetingTaskBatch.cls",
+          "line": 130
+        },
+        {
+          "severity": "medium",
+          "title": "Hard-coded endpoint URL and token header added by hand",
+          "file": "force-app/main/default/classes/MeetingTaskBatch.cls",
+          "line": 18
+        }
+      ]
+    },
+    "force-app/main/default/classes/MeetingNotesScheduler.cls": {
+      "name": "MeetingNotesScheduler",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesScheduler.cls",
+        "force-app/main/default/classes/MeetingNotesScheduler.cls-meta.xml"
+      ],
+      "reviewedAt": "2026-11-26T08:53:38.428Z",
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Schedulable execute() is a no-op stub",
+          "file": "force-app/main/default/classes/MeetingNotesScheduler.cls",
+          "line": 18
+        },
+        {
+          "severity": "medium",
+          "title": "No test class provided for the Schedulable",
+          "file": "force-app/main/default/classes/MeetingNotesScheduler.cls",
+          "line": 17
+        }
+      ]
+    },
+    "force-app/main/default/classes/GoogleOAuthCallbackController.cls": {
+      "name": "GoogleOAuthCallbackController",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleOAuthCallbackController.cls",
+        "force-app/main/default/classes/GoogleOAuthCallbackController.cls-meta.xml"
+      ],
+      "reviewedAt": "2026-12-01T08:25:33.752Z",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "OAuth callback does not validate the 'state' parameter (CSRF / account-linking attack)",
+          "file": "force-app/main/default/classes/GoogleOAuthCallbackController.cls",
+          "line": 23
+        },
+        {
+          "severity": "medium",
+          "title": "Raw exception message shown to the user and not logged",
+          "file": "force-app/main/default/classes/GoogleOAuthCallbackController.cls",
+          "line": 41
+        },
+        {
+          "severity": "medium",
+          "title": "No test class provided for GoogleOAuthCallbackController",
+          "file": "force-app/main/default/classes/GoogleOAuthCallbackController.cls",
+          "line": 6
+        }
+      ]
+    },
+    "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls": {
+      "name": "GoogleOAuthCallbackControllerTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls",
+        "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls-meta.xml"
+      ],
+      "reviewedAt": "2026-12-01T08:27:05.212Z",
+      "findings": [
+        {
+          "severity": "medium",
+          "title": "Success-path assertions have no failure messages",
+          "file": "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls",
+          "line": 22
+        },
+        {
+          "severity": "medium",
+          "title": "Token-exchange error assertions lack meaningful messages",
+          "file": "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls",
+          "line": 46
+        },
+        {
+          "severity": "medium",
+          "title": "Success test does not check that tokens were saved",
+          "file": "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls",
+          "line": 13
+        },
+        {
+          "severity": "medium",
+          "title": "No tests for an invalid response body or a callout exception",
+          "file": "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls",
+          "line": 37
+        }
+      ]
+    },
+    "force-app/main/default/classes/GoogleAuth.cls": {
+      "name": "GoogleAuth",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleAuth.cls",
+        "force-app/main/default/classes/GoogleAuth.cls-meta.xml"
+      ],
+      "reviewedAt": "2026-12-01T10:40:19.303Z",
+      "findings": [
+        {
+          "severity": "high",
+          "title": "logoutUser queries and updates User in system mode",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 290
+        },
+        {
+          "severity": "medium",
+          "title": "getAuthenticatedEmail skips USER_MODE and swallows every exception",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 246
+        },
+        {
+          "severity": "medium",
+          "title": "OAuth authorization request has no 'state' parameter (CSRF)",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 53
+        },
+        {
+          "severity": "medium",
+          "title": "Raw Google token-endpoint response body shown to the user",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 94
+        },
+        {
+          "severity": "medium",
+          "title": "Raw refresh-failure response body exposed in the exception message",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 196
+        },
+        {
+          "severity": "medium",
+          "title": "Token response not validated before use",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 103
+        },
+        {
+          "severity": "medium",
+          "title": "JWT payload decoded without restoring Base64 padding",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 272
+        },
+        {
+          "severity": "medium",
+          "title": "Relies on metadata that couldn't be verified in the project",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 17
+        },
+        {
+          "severity": "medium",
+          "title": "No GoogleAuthTest class in the deployment set",
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 11
+        }
+      ]
+    }
+  },
+  "updatedAt": "2026-12-01T10:47:43.812Z",
+  "reviewed": {
+    "force-app/main/default/classes/MeetingNotesScheduler.cls": {
+      "name": "MeetingNotesScheduler",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesScheduler.cls",
+        "force-app/main/default/classes/MeetingNotesScheduler.cls-meta.xml"
+      ],
+      "hash": "ee2650f78da96dd92c68a726",
+      "reviewedAt": "2026-11-26T08:53:38.428Z",
+      "result": "blocked",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/testclass.cls": {
+      "name": "testclass",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/testclass.cls",
+        "force-app/main/default/classes/testclass.cls-meta.xml"
+      ],
+      "hash": "c62ab990c9b8a8d1631d623e",
+      "reviewedAt": "2026-11-26T08:57:48.868Z",
+      "result": "passed",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/TestingClass.cls": {
+      "name": "TestingClass",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/TestingClass.cls",
+        "force-app/main/default/classes/TestingClass.cls-meta.xml"
+      ],
+      "hash": "db31f29d42103028cb2e9776",
+      "reviewedAt": "2026-11-26T09:01:00.303Z",
+      "result": "passed",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/GoogleCalendarService.cls": {
+      "name": "GoogleCalendarService",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleCalendarService.cls",
+        "force-app/main/default/classes/GoogleCalendarService.cls-meta.xml"
+      ],
+      "hash": "2f0895320f3c4924bb6a93f6",
+      "reviewedAt": "2026-11-30T11:00:04.239Z",
+      "result": "passed",
+      "dismissed": [
+        {
+          "file": "force-app/main/default/classes/GoogleCalendarService.cls",
+          "line": 11,
+          "category": "testing",
+          "title": "No GoogleCalendarServiceTest in the deployment"
+        }
+      ]
+    },
+    "force-app/main/default/classes/GoogleAuth.cls": {
+      "name": "GoogleAuth",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleAuth.cls",
+        "force-app/main/default/classes/GoogleAuth.cls-meta.xml"
+      ],
+      "hash": "9b81097d326807de387226f2",
+      "reviewedAt": "2026-12-01T10:40:19.303Z",
+      "result": "blocked",
+      "dismissed": [
+        {
+          "file": "force-app/main/default/classes/GoogleAuth.cls",
+          "line": 107,
+          "category": "security",
+          "title": "Google access and refresh tokens stored in plain-text User fields",
+          "severity": "high",
+          "dismissedBy": "Sunny Kumar Agarwal <sunny.agarwal@appsavio.com>",
+          "dismissedAt": "2026-12-01T10:47:43.809Z",
+          "wasBlocking": true
+        }
+      ]
+    },
+    "force-app/main/default/classes/GoogleOAuthCallbackController.cls": {
+      "name": "GoogleOAuthCallbackController",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleOAuthCallbackController.cls",
+        "force-app/main/default/classes/GoogleOAuthCallbackController.cls-meta.xml"
+      ],
+      "hash": "003af228c10839c8af815c11",
+      "reviewedAt": "2026-12-01T08:25:33.752Z",
+      "result": "blocked",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls": {
+      "name": "GoogleOAuthCallbackControllerTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls",
+        "force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls-meta.xml"
+      ],
+      "hash": "23a7d903cb3890bbd0c115d5",
+      "reviewedAt": "2026-12-01T08:27:05.212Z",
+      "result": "blocked",
+      "dismissed": []
+    }
+  },
+  "pending": {
+    "force-app/main/default/classes/MeetingNotesScheduler.cls": {
+      "name": "MeetingNotesScheduler",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesScheduler.cls",
+        "force-app/main/default/classes/MeetingNotesScheduler.cls-meta.xml"
+      ],
+      "since": "2026-11-26T08:54:05.377Z"
+    },
+    "force-app/main/default/classes/GoogleAuthTest.cls": {
+      "name": "GoogleAuthTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleAuthTest.cls",
+        "force-app/main/default/classes/GoogleAuthTest.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.560Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/GoogleCalendarServiceTest.cls": {
+      "name": "GoogleCalendarServiceTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleCalendarServiceTest.cls",
+        "force-app/main/default/classes/GoogleCalendarServiceTest.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.566Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/GoogleGeminiService.cls": {
+      "name": "GoogleGeminiService",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleGeminiService.cls",
+        "force-app/main/default/classes/GoogleGeminiService.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.566Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/GoogleGeminiServiceTest.cls": {
+      "name": "GoogleGeminiServiceTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleGeminiServiceTest.cls",
+        "force-app/main/default/classes/GoogleGeminiServiceTest.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.566Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/GoogleHttpCalloutMock.cls": {
+      "name": "GoogleHttpCalloutMock",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleHttpCalloutMock.cls",
+        "force-app/main/default/classes/GoogleHttpCalloutMock.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.567Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/MeetingNotesQueueable.cls": {
+      "name": "MeetingNotesQueueable",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesQueueable.cls",
+        "force-app/main/default/classes/MeetingNotesQueueable.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.569Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/MeetingNotesQueueableTest.cls": {
+      "name": "MeetingNotesQueueableTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesQueueableTest.cls",
+        "force-app/main/default/classes/MeetingNotesQueueableTest.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.569Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/MeetingNotesSchedulerTest.cls": {
+      "name": "MeetingNotesSchedulerTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesSchedulerTest.cls",
+        "force-app/main/default/classes/MeetingNotesSchedulerTest.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.570Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/MeetingTaskBatch.cls": {
+      "name": "MeetingTaskBatch",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskBatch.cls",
+        "force-app/main/default/classes/MeetingTaskBatch.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.571Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/MeetingTaskBatchTest.cls": {
+      "name": "MeetingTaskBatchTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskBatchTest.cls",
+        "force-app/main/default/classes/MeetingTaskBatchTest.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.571Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/MeetingTaskHelper.cls": {
+      "name": "MeetingTaskHelper",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskHelper.cls",
+        "force-app/main/default/classes/MeetingTaskHelper.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.571Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/MeetingTaskHelperTest.cls": {
+      "name": "MeetingTaskHelperTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskHelperTest.cls",
+        "force-app/main/default/classes/MeetingTaskHelperTest.cls-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.572Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/lwc/meetingConfiguration": {
+      "name": "meetingConfiguration",
+      "type": "LightningComponentBundle",
+      "paths": [
+        "force-app/main/default/lwc/meetingConfiguration"
+      ],
+      "since": "2026-12-01T08:18:30.573Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/lwc/meetingNotes": {
+      "name": "meetingNotes",
+      "type": "LightningComponentBundle",
+      "paths": [
+        "force-app/main/default/lwc/meetingNotes"
+      ],
+      "since": "2026-12-01T08:18:30.574Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/pages/GoogleOAuthCallback.page": {
+      "name": "GoogleOAuthCallback",
+      "type": "ApexPage",
+      "paths": [
+        "force-app/main/default/pages/GoogleOAuthCallback.page",
+        "force-app/main/default/pages/GoogleOAuthCallback.page-meta.xml"
+      ],
+      "since": "2026-12-01T08:18:30.574Z",
+      "neverReviewed": true
+    }
+  }
+}

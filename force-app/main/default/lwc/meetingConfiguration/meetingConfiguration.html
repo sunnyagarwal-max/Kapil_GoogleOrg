@@ -1,0 +1,176 @@
+<template>
+<lightning-card class="google-card">
+<div class="slds-is-relative">
+<template if:true={isLoading}>
+    <lightning-spinner alternative-text="Loading" size="medium"></lightning-spinner>
+</template>
+</div>
+
+<template if:true={showAuthStep}>
+<div class="page-container">
+    <p class="subtitle"><b>Authenticate & Link Google Account</b></p>
+    <div class="auth-box">
+        <p><b>Sign in with Google</b> to link your account and fetch meetings.</p>
+    </div>
+    <div class="google-btn-container">
+        <lightning-button variant="brand" label="Sign in with Google" 
+                            onclick={handleGoogleAuth}></lightning-button>
+        <div class="google-note">We will open a secure log-in window for Google authentication</div>
+    </div>
+    <div class="footer-right">
+        <lightning-button variant="brand" 
+                            label="Next" 
+                            onclick={goToStep2} 
+                            disabled={isNextDisabled}>
+        </lightning-button>
+    </div>
+</div>
+</template>
+
+<template if:true={showMeetingStep}>
+<div class="drive-container">
+<div class="header-row">
+    <div></div> <p class="user-email">Authenticated as <b>{userEmail}</b>
+    <span class="logout-link slds-m-left_small" onclick={handleLogout}><b>Logout?</b></span>
+    </p>
+</div>
+
+    <div class="select-all-header">
+        <div class="checkbox-aligner">
+            <lightning-input
+                type="checkbox"
+                checked={selectAll}
+                onchange={handleSelectAll}>
+            </lightning-input>
+        </div>
+
+        <lightning-input 
+            class="search-bar" 
+            type="search" 
+            placeholder="Search meetings" 
+            variant="label-hidden" 
+            value={searchKey} 
+            onchange={handleSearch}>
+        </lightning-input>
+    </div>
+
+    <div class="meeting-list-wrapper">
+        <div class="meeting-list">
+            <template for:each={filteredMeetings} for:item="meeting">
+                <div key={meeting.id} class={meeting.rowClass}>
+                    
+                    <div class="checkbox-col">
+                        <lightning-input
+                            type="checkbox"
+                            variant="label-hidden"
+                            data-id={meeting.id}
+                            checked={meeting.selected}                                
+                            onchange={handleMeetingSelect}>
+                        </lightning-input>
+                    </div>
+
+                    <div class="icon-col">
+                        <img src={googleIconUrl} alt="Google Icon" class="google-static-icon" />
+                    </div>
+
+                    <div class="meeting-info-group">
+                        <div class="meeting-title-row">
+                            <div class="title-left-group">
+                                <span class="meeting-title">{meeting.summary}</span>                              
+                                <span class="duration-inline">{meeting.duration}</span>
+                                    <template if:true={meeting.shouldShowPastLabel}>
+                                    <span class="slds-m-left_xx-small slds-text-color_error" style="font-weight: bold;">
+                                        PAST
+                                    </span>
+                                </template>
+                            </div>
+                        </div>
+
+                        <div class="meeting-meta">
+                            {meeting.formattedRecurrence} · {meeting.attendeeCount} Attendees
+                        </div>
+                    </div>
+
+                    <div class="controls-inline-row">
+                        <template if:true={meeting.isRecurring}>
+                            <div class="toggle-wrapper slds-m-left_small">
+                                <lightning-input 
+                                    type="toggle" 
+                                    variant="label-hidden"
+                                    data-id={meeting.id}
+                                    message-toggle-active="Recurring" 
+                                    message-toggle-inactive="One-time"
+                                    checked={meeting.isFrequent}
+                                    onchange={handleFrequencyToggle}>
+                                </lightning-input>
+
+                                <lightning-helptext 
+                                content="Toggle this on if the meeting happens weekly or monthly."
+                                class="slds-m-left_xx-small">
+                            </lightning-helptext>
+                            </div>
+
+                                <div class="date-range-inline slds-m-left_small">
+                                    <lightning-input type="date" 
+                                                    name="startDate" 
+                                                    date-style="medium" 
+                                                    variant="label-hidden" 
+                                                    placeholder="From" 
+                                                    data-id={meeting.id} 
+                                                    value={meeting.startDate} 
+                                                    onchange={handleDateChange}>
+                                    </lightning-input>
+                                    <template if:true={meeting.isFrequent}>
+                                    <span class="date-separator">to</span>
+                                    <lightning-input type="date" 
+                                                    name="endDate" 
+                                                    date-style="medium" 
+                                                    variant="label-hidden" 
+                                                    placeholder="To" 
+                                                    data-id={meeting.id} 
+                                                    value={meeting.endDate} 
+                                                    onchange={handleDateChange}>
+                                    </lightning-input>
+                                    </template>
+                                </div>
+                            </template>
+                    </div> 
+                    </div> 
+                    </template>
+            
+            <template if:false={filteredMeetings.length}>
+                <div class="empty-state">No meetings found.</div>
+            </template>
+        </div>
+    </div>
+
+    <div class="slds-grid slds-grid_vertical-align-center slds-p-horizontal_medium slds-p-vertical_small">
+        <div class="slds-col">
+            <lightning-input 
+                type="checkbox" 
+                label="Show past meetings" 
+                checked={showPast} 
+                onchange={handlePastToggle}>
+            </lightning-input>
+        </div>
+
+        <div class="slds-col footer-right">
+            <lightning-input 
+                type="checkbox" 
+                label="Allow access to read Gemini Notes for selected meetings" 
+                class="slds-m-right_medium"
+                checked={allowGeminiNotes} 
+                onchange={handleGeminiPermission}>
+            </lightning-input>
+            
+            <lightning-button 
+                variant="brand" 
+                label="Save" 
+                onclick={handleSave}>
+            </lightning-button>
+        </div>
+    </div>
+    </div>
+</template>
+</lightning-card>
+</template>
