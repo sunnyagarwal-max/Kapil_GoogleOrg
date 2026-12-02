@@ -286,18 +286,15 @@ public with sharing class GoogleAuth {
     @AuraEnabled
     public static void logoutUser() {
         try {
-            Id userId = UserInfo.getUserId();
-            User u = [SELECT Id, Google_Refresh_Token__c, Google_Access_Token__c,
-                      Google_User_Email__c, Google_Token_Expiry__c
-                      FROM User WHERE Id = :userId LIMIT 1];
-            
-            u.Google_Access_Token__c = null;
-            u.Google_Refresh_Token__c = null;
-            u.Google_User_Email__c = null;
-            u.Google_Token_Expiry__c = null;  
-            update u;
-        } catch (Exception e) {
-            throw new AuraHandledException('Logout failed: ' + e.getMessage());
+            update as user new User(
+                Id = UserInfo.getUserId(),
+                Google_Access_Token__c = null,
+                Google_Refresh_Token__c = null,
+                Google_User_Email__c = null,
+                Google_Token_Expiry__c = null
+            );
+        } catch (Exception logoutException) {
+            throw new AuraHandledException('Logout failed: ' + logoutException.getMessage());
         }
     }
 }
