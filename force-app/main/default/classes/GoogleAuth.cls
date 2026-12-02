@@ -87,8 +87,6 @@ public with sharing class GoogleAuth {
 
         HttpResponse res = new Http().send(req);
 
-        System.debug('res '+ res);
-
         if (res.getStatusCode() != 200) {
             throw new AuraHandledException(res.getBody());
         }
@@ -270,7 +268,6 @@ public with sharing class GoogleAuth {
             payload += '=';
         }
 
-        System.debug('payload '+ payload);
         Blob decoded = EncodingUtil.base64Decode(payload);
         String json = decoded.toString();
 
