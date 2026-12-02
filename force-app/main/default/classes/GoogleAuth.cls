@@ -271,6 +271,7 @@ public with sharing class GoogleAuth {
         Blob decoded = EncodingUtil.base64Decode(payload);
         String json = decoded.toString();
 
+        
         Map<String, Object> data =
             (Map<String, Object>) System.JSON.deserializeUntyped(json);
 
