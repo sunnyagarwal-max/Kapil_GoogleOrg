@@ -235,66 +235,48 @@
         "force-app/main/default/classes/GoogleAuth.cls",
         "force-app/main/default/classes/GoogleAuth.cls-meta.xml"
       ],
-      "reviewedAt": "2026-12-01T10:40:19.303Z",
+      "reviewedAt": "2026-12-02T09:23:26.209Z",
       "findings": [
         {
-          "severity": "high",
-          "title": "logoutUser queries and updates User in system mode",
+          "severity": "medium",
+          "title": "getAuthenticatedEmail skips WITH USER_MODE and swallows every exception",
           "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 290
+          "line": 248
         },
         {
           "severity": "medium",
-          "title": "getAuthenticatedEmail skips USER_MODE and swallows every exception",
+          "title": "OAuth flow has no 'state' parameter (CSRF / authorization-code injection)",
           "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 246
+          "line": 52
         },
         {
           "severity": "medium",
-          "title": "OAuth authorization request has no 'state' parameter (CSRF)",
+          "title": "Raw Google token-endpoint response sent to the client",
           "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 53
+          "line": 96
         },
         {
           "severity": "medium",
-          "title": "Raw Google token-endpoint response body shown to the user",
+          "title": "Raw Google refresh response sent to the client",
           "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 94
+          "line": 198
         },
         {
           "severity": "medium",
-          "title": "Raw refresh-failure response body exposed in the exception message",
+          "title": "JWT payload decoded without restoring base64 padding",
           "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 196
+          "line": 274
         },
         {
           "severity": "medium",
-          "title": "Token response not validated before use",
+          "title": "Token callouts set no timeout",
           "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 103
-        },
-        {
-          "severity": "medium",
-          "title": "JWT payload decoded without restoring Base64 padding",
-          "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 272
-        },
-        {
-          "severity": "medium",
-          "title": "Relies on metadata that couldn't be verified in the project",
-          "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 17
-        },
-        {
-          "severity": "medium",
-          "title": "No GoogleAuthTest class in the deployment set",
-          "file": "force-app/main/default/classes/GoogleAuth.cls",
-          "line": 11
+          "line": 91
         }
       ]
     }
   },
-  "updatedAt": "2026-12-01T10:47:43.812Z",
+  "updatedAt": "2026-12-02T09:51:47.788Z",
   "reviewed": {
     "force-app/main/default/classes/MeetingNotesScheduler.cls": {
       "name": "MeetingNotesScheduler",
@@ -358,8 +340,8 @@
         "force-app/main/default/classes/GoogleAuth.cls",
         "force-app/main/default/classes/GoogleAuth.cls-meta.xml"
       ],
-      "hash": "9b81097d326807de387226f2",
-      "reviewedAt": "2026-12-01T10:40:19.303Z",
+      "hash": "4acf47c843cfaf1bb1ef86e9",
+      "reviewedAt": "2026-12-02T09:23:26.209Z",
       "result": "blocked",
       "dismissed": [
         {
@@ -556,6 +538,15 @@
       ],
       "since": "2026-12-01T08:18:30.574Z",
       "neverReviewed": true
+    },
+    "force-app/main/default/classes/GoogleAuth.cls": {
+      "name": "GoogleAuth",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleAuth.cls",
+        "force-app/main/default/classes/GoogleAuth.cls-meta.xml"
+      ],
+      "since": "2026-12-02T09:51:47.788Z"
     }
   }
 }

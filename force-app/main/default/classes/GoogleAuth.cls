@@ -266,8 +266,10 @@ public with sharing class GoogleAuth {
         List<String> parts = idToken.split('\\.');
         if (parts.size() < 2) return null;
 
-        String payload = parts[1];
-        payload = payload.replace('-', '+').replace('_', '/');
+        String payload = parts[1].replace('-', '+').replace('_', '/');
+        while (Math.mod(payload.length(), 4) != 0) {
+            payload += '=';
+        }
 
         Blob decoded = EncodingUtil.base64Decode(payload);
         String json = decoded.toString();
