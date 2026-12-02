@@ -3,8 +3,8 @@
  * integration LWCs. Builds the consent URL, exchanges and refreshes tokens through the
  * Google_Token Named Credential (client secret resolved from the Google_OAuth External
  * Credential), and stores the per-user Google session on the User record.
- * @author <author>
- * @date <date>
+ * @author Sunny Agarwal
+ * @date 2026-12-02
  * @group Google Integration
  **/
  
