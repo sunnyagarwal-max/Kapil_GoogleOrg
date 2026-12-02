@@ -9,9 +9,6 @@
  **/
  
 public with sharing class GoogleAuth {
-    static {
-        System.debug('Entry');
-    }
     private static final String AUTH_URL  = 'https://accounts.google.com/o/oauth2/v2/auth';
     /** Named Credential for Google's token endpoint (https://oauth2.googleapis.com/token). */
     private static final String TOKEN_ENDPOINT = 'callout:Google_Token';
