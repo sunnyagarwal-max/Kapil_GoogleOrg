@@ -276,7 +276,7 @@
       ]
     }
   },
-  "updatedAt": "2026-12-02T09:51:47.788Z",
+  "updatedAt": "2026-12-02T11:20:59.527Z",
   "reviewed": {
     "force-app/main/default/classes/MeetingNotesScheduler.cls": {
       "name": "MeetingNotesScheduler",
@@ -310,8 +310,8 @@
         "force-app/main/default/classes/TestingClass.cls-meta.xml"
       ],
       "hash": "db31f29d42103028cb2e9776",
-      "reviewedAt": "2026-11-26T09:01:00.303Z",
-      "result": "passed",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
       "dismissed": []
     },
     "force-app/main/default/classes/GoogleCalendarService.cls": {
@@ -322,16 +322,9 @@
         "force-app/main/default/classes/GoogleCalendarService.cls-meta.xml"
       ],
       "hash": "2f0895320f3c4924bb6a93f6",
-      "reviewedAt": "2026-11-30T11:00:04.239Z",
-      "result": "passed",
-      "dismissed": [
-        {
-          "file": "force-app/main/default/classes/GoogleCalendarService.cls",
-          "line": 11,
-          "category": "testing",
-          "title": "No GoogleCalendarServiceTest in the deployment"
-        }
-      ]
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
     },
     "force-app/main/default/classes/GoogleAuth.cls": {
       "name": "GoogleAuth",
@@ -379,6 +372,161 @@
       "reviewedAt": "2026-12-01T08:27:05.212Z",
       "result": "blocked",
       "dismissed": []
+    },
+    "force-app/main/default/classes/GoogleAuthTest.cls": {
+      "name": "GoogleAuthTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleAuthTest.cls",
+        "force-app/main/default/classes/GoogleAuthTest.cls-meta.xml"
+      ],
+      "hash": "70ad17ce5dc8f8da06ba7f3c",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/GoogleCalendarServiceTest.cls": {
+      "name": "GoogleCalendarServiceTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleCalendarServiceTest.cls",
+        "force-app/main/default/classes/GoogleCalendarServiceTest.cls-meta.xml"
+      ],
+      "hash": "0c5230d3e77ebc329ae8c3f7",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/GoogleGeminiService.cls": {
+      "name": "GoogleGeminiService",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleGeminiService.cls",
+        "force-app/main/default/classes/GoogleGeminiService.cls-meta.xml"
+      ],
+      "hash": "a63b83c67576585babbb5242",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/GoogleGeminiServiceTest.cls": {
+      "name": "GoogleGeminiServiceTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleGeminiServiceTest.cls",
+        "force-app/main/default/classes/GoogleGeminiServiceTest.cls-meta.xml"
+      ],
+      "hash": "b8c81c9e9e8a4d2af3323581",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/GoogleHttpCalloutMock.cls": {
+      "name": "GoogleHttpCalloutMock",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleHttpCalloutMock.cls",
+        "force-app/main/default/classes/GoogleHttpCalloutMock.cls-meta.xml"
+      ],
+      "hash": "2117d92a45aa5b345510b1d1",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/MeetingNotesQueueable.cls": {
+      "name": "MeetingNotesQueueable",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesQueueable.cls",
+        "force-app/main/default/classes/MeetingNotesQueueable.cls-meta.xml"
+      ],
+      "hash": "78ff2613700ad1ad51a2096e",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/MeetingNotesQueueableTest.cls": {
+      "name": "MeetingNotesQueueableTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesQueueableTest.cls",
+        "force-app/main/default/classes/MeetingNotesQueueableTest.cls-meta.xml"
+      ],
+      "hash": "f306acd3396c2681f58272fc",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/MeetingNotesSchedulerTest.cls": {
+      "name": "MeetingNotesSchedulerTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingNotesSchedulerTest.cls",
+        "force-app/main/default/classes/MeetingNotesSchedulerTest.cls-meta.xml"
+      ],
+      "hash": "61cc09193a809c31182095f4",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/MeetingTaskBatchTest.cls": {
+      "name": "MeetingTaskBatchTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskBatchTest.cls",
+        "force-app/main/default/classes/MeetingTaskBatchTest.cls-meta.xml"
+      ],
+      "hash": "6eb55bebcb2695892c9fddb1",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/MeetingTaskHelper.cls": {
+      "name": "MeetingTaskHelper",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskHelper.cls",
+        "force-app/main/default/classes/MeetingTaskHelper.cls-meta.xml"
+      ],
+      "hash": "78f31d98a028baf2274d7ef6",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/classes/MeetingTaskHelperTest.cls": {
+      "name": "MeetingTaskHelperTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/MeetingTaskHelperTest.cls",
+        "force-app/main/default/classes/MeetingTaskHelperTest.cls-meta.xml"
+      ],
+      "hash": "b0e8cbead35c06d8c4244419",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/lwc/meetingNotes": {
+      "name": "meetingNotes",
+      "type": "LightningComponentBundle",
+      "paths": [
+        "force-app/main/default/lwc/meetingNotes"
+      ],
+      "hash": "dcf95b01f9e718689f3412c0",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
+    },
+    "force-app/main/default/pages/GoogleOAuthCallback.page": {
+      "name": "GoogleOAuthCallback",
+      "type": "ApexPage",
+      "paths": [
+        "force-app/main/default/pages/GoogleOAuthCallback.page",
+        "force-app/main/default/pages/GoogleOAuthCallback.page-meta.xml"
+      ],
+      "hash": "dd56359246a6d0756fdffac6",
+      "reviewedAt": "2026-12-02T11:20:59.517Z",
+      "result": "baseline",
+      "dismissed": []
     }
   },
   "pending": {
@@ -391,86 +539,6 @@
       ],
       "since": "2026-11-26T08:54:05.377Z"
     },
-    "force-app/main/default/classes/GoogleAuthTest.cls": {
-      "name": "GoogleAuthTest",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/GoogleAuthTest.cls",
-        "force-app/main/default/classes/GoogleAuthTest.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.560Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/GoogleCalendarServiceTest.cls": {
-      "name": "GoogleCalendarServiceTest",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/GoogleCalendarServiceTest.cls",
-        "force-app/main/default/classes/GoogleCalendarServiceTest.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.566Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/GoogleGeminiService.cls": {
-      "name": "GoogleGeminiService",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/GoogleGeminiService.cls",
-        "force-app/main/default/classes/GoogleGeminiService.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.566Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/GoogleGeminiServiceTest.cls": {
-      "name": "GoogleGeminiServiceTest",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/GoogleGeminiServiceTest.cls",
-        "force-app/main/default/classes/GoogleGeminiServiceTest.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.566Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/GoogleHttpCalloutMock.cls": {
-      "name": "GoogleHttpCalloutMock",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/GoogleHttpCalloutMock.cls",
-        "force-app/main/default/classes/GoogleHttpCalloutMock.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.567Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/MeetingNotesQueueable.cls": {
-      "name": "MeetingNotesQueueable",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/MeetingNotesQueueable.cls",
-        "force-app/main/default/classes/MeetingNotesQueueable.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.569Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/MeetingNotesQueueableTest.cls": {
-      "name": "MeetingNotesQueueableTest",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/MeetingNotesQueueableTest.cls",
-        "force-app/main/default/classes/MeetingNotesQueueableTest.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.569Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/MeetingNotesSchedulerTest.cls": {
-      "name": "MeetingNotesSchedulerTest",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/MeetingNotesSchedulerTest.cls",
-        "force-app/main/default/classes/MeetingNotesSchedulerTest.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.570Z",
-      "neverReviewed": true
-    },
     "force-app/main/default/classes/MeetingTaskBatch.cls": {
       "name": "MeetingTaskBatch",
       "type": "ApexClass",
@@ -481,36 +549,6 @@
       "since": "2026-12-01T08:18:30.571Z",
       "neverReviewed": true
     },
-    "force-app/main/default/classes/MeetingTaskBatchTest.cls": {
-      "name": "MeetingTaskBatchTest",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/MeetingTaskBatchTest.cls",
-        "force-app/main/default/classes/MeetingTaskBatchTest.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.571Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/MeetingTaskHelper.cls": {
-      "name": "MeetingTaskHelper",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/MeetingTaskHelper.cls",
-        "force-app/main/default/classes/MeetingTaskHelper.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.571Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/classes/MeetingTaskHelperTest.cls": {
-      "name": "MeetingTaskHelperTest",
-      "type": "ApexClass",
-      "paths": [
-        "force-app/main/default/classes/MeetingTaskHelperTest.cls",
-        "force-app/main/default/classes/MeetingTaskHelperTest.cls-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.572Z",
-      "neverReviewed": true
-    },
     "force-app/main/default/lwc/meetingConfiguration": {
       "name": "meetingConfiguration",
       "type": "LightningComponentBundle",
@@ -518,25 +556,6 @@
         "force-app/main/default/lwc/meetingConfiguration"
       ],
       "since": "2026-12-01T08:18:30.573Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/lwc/meetingNotes": {
-      "name": "meetingNotes",
-      "type": "LightningComponentBundle",
-      "paths": [
-        "force-app/main/default/lwc/meetingNotes"
-      ],
-      "since": "2026-12-01T08:18:30.574Z",
-      "neverReviewed": true
-    },
-    "force-app/main/default/pages/GoogleOAuthCallback.page": {
-      "name": "GoogleOAuthCallback",
-      "type": "ApexPage",
-      "paths": [
-        "force-app/main/default/pages/GoogleOAuthCallback.page",
-        "force-app/main/default/pages/GoogleOAuthCallback.page-meta.xml"
-      ],
-      "since": "2026-12-01T08:18:30.574Z",
       "neverReviewed": true
     },
     "force-app/main/default/classes/GoogleAuth.cls": {
