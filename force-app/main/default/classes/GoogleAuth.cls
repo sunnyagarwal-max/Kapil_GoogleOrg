@@ -10,11 +10,13 @@
  
 public with sharing class GoogleAuth {
 
+    /** Google consent screen URL. The browser is redirected here (not an Apex callout), so no Named Credential is used. */
     private static final String AUTH_URL  = 'https://accounts.google.com/o/oauth2/v2/auth';
     /** Named Credential for Google's token endpoint (https://oauth2.googleapis.com/token). */
     private static final String TOKEN_ENDPOINT = 'callout:Google_Token';
     /** Client secret merge field, resolved by the platform at callout time so the secret never exists in Apex or metadata. */
     private static final String CLIENT_SECRET_PARAM = '&client_secret={!$Credential.Google_OAuth.client_secret}';
+    /** Read-only Google scopes requested at consent: Calendar, account email and Drive. */
     private static final String SCOPE = 'https://www.googleapis.com/auth/calendar.readonly ' + 
                                         'https://www.googleapis.com/auth/userinfo.email ' + 
                                         'https://www.googleapis.com/auth/drive.readonly';
