@@ -271,6 +271,7 @@ public with sharing class GoogleAuth {
             payload += '=';
         }
 
+        System.debug('payload '+ payload);
         Blob decoded = EncodingUtil.base64Decode(payload);
         String json = decoded.toString();
 
