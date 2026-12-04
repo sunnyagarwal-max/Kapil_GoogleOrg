@@ -9,6 +9,7 @@
  **/
  
 public with sharing class GoogleAuth {
+
     private static final String AUTH_URL  = 'https://accounts.google.com/o/oauth2/v2/auth';
     /** Named Credential for Google's token endpoint (https://oauth2.googleapis.com/token). */
     private static final String TOKEN_ENDPOINT = 'callout:Google_Token';
@@ -86,6 +87,8 @@ public with sharing class GoogleAuth {
         );
 
         HttpResponse res = new Http().send(req);
+
+        System.debug('res '+ res);
 
         if (res.getStatusCode() != 200) {
             throw new AuraHandledException(res.getBody());
@@ -263,14 +266,12 @@ public with sharing class GoogleAuth {
         List<String> parts = idToken.split('\\.');
         if (parts.size() < 2) return null;
 
-        String payload = parts[1].replace('-', '+').replace('_', '/');
-        while (Math.mod(payload.length(), 4) != 0) {
-            payload += '=';
-        }
+        String payload = parts[1];
+        payload = payload.replace('-', '+').replace('_', '/');
 
         Blob decoded = EncodingUtil.base64Decode(payload);
         String json = decoded.toString();
-  
+
         Map<String, Object> data =
             (Map<String, Object>) System.JSON.deserializeUntyped(json);
 
