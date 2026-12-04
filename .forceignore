@@ -25,4 +25,9 @@ force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls
 force-app/main/default/classes/GoogleOAuthCallbackControllerTest.cls-meta.xml
 force-app/main/default/classes/GoogleAuth.cls
 force-app/main/default/classes/GoogleAuth.cls-meta.xml
+force-app/main/default/classes/AccountListController.cls
+force-app/main/default/classes/AccountListController.cls-meta.xml
+force-app/main/default/classes/AccountListControllerTest.cls
+force-app/main/default/classes/AccountListControllerTest.cls-meta.xml
+force-app/main/default/lwc/accountList
 # <<< claude-review-deploy gate <<<

@@ -274,9 +274,86 @@
           "line": 91
         }
       ]
+    },
+    "force-app/main/default/classes/AccountListController.cls": {
+      "name": "AccountListController",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/AccountListController.cls",
+        "force-app/main/default/classes/AccountListController.cls-meta.xml"
+      ],
+      "reviewedAt": "2026-12-04T07:14:55.308Z",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "SOQL injection via searchKey in getAccounts",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 14
+        },
+        {
+          "severity": "critical",
+          "title": "SOQL injection via sortBy / sortDirection",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 16
+        },
+        {
+          "severity": "critical",
+          "title": "SOQL injection, no user mode, and a wrong count for null searchKey in getTotalAccounts",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 41
+        },
+        {
+          "severity": "critical",
+          "title": "deleteAccount is marked cacheable=true but performs DML",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 44
+        },
+        {
+          "severity": "high",
+          "title": "Dynamic Account query runs in system mode (no CRUD/FLS)",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 20
+        },
+        {
+          "severity": "high",
+          "title": "SOQL inside a loop (2 count queries per Account)",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 28
+        },
+        {
+          "severity": "high",
+          "title": "deleteAccount skips CRUD checks, assumes a row exists, and has no error handling",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 46
+        },
+        {
+          "severity": "medium",
+          "title": "NullPointerException when AnnualRevenue is null",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 27
+        },
+        {
+          "severity": "medium",
+          "title": "pageNumber isn't validated (null, negative values, OFFSET limit of 2000)",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 17
+        },
+        {
+          "severity": "medium",
+          "title": "openOpportunityCount isn't returned to the LWC",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 58
+        },
+        {
+          "severity": "medium",
+          "title": "No AccountListControllerTest class",
+          "file": "force-app/main/default/classes/AccountListController.cls",
+          "line": 5
+        }
+      ]
     }
   },
-  "updatedAt": "2026-12-02T11:20:59.527Z",
+  "updatedAt": "2026-12-04T07:14:55.309Z",
   "reviewed": {
     "force-app/main/default/classes/MeetingNotesScheduler.cls": {
       "name": "MeetingNotesScheduler",
@@ -527,6 +604,18 @@
       "reviewedAt": "2026-12-02T11:20:59.517Z",
       "result": "baseline",
       "dismissed": []
+    },
+    "force-app/main/default/classes/AccountListController.cls": {
+      "name": "AccountListController",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/AccountListController.cls",
+        "force-app/main/default/classes/AccountListController.cls-meta.xml"
+      ],
+      "hash": "f5b6073d1a36a3a0029faa4c",
+      "reviewedAt": "2026-12-04T07:14:55.308Z",
+      "result": "blocked",
+      "dismissed": []
     }
   },
   "pending": {
@@ -566,6 +655,25 @@
         "force-app/main/default/classes/GoogleAuth.cls-meta.xml"
       ],
       "since": "2026-12-02T09:51:47.788Z"
+    },
+    "force-app/main/default/classes/AccountListControllerTest.cls": {
+      "name": "AccountListControllerTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/AccountListControllerTest.cls",
+        "force-app/main/default/classes/AccountListControllerTest.cls-meta.xml"
+      ],
+      "since": "2026-12-04T06:29:27.806Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/lwc/accountList": {
+      "name": "accountList",
+      "type": "LightningComponentBundle",
+      "paths": [
+        "force-app/main/default/lwc/accountList"
+      ],
+      "since": "2026-12-04T06:29:27.810Z",
+      "neverReviewed": true
     }
   }
 }

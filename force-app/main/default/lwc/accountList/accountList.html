@@ -1,0 +1,43 @@
+<template>
+    <lightning-card title="Accounts" icon-name="standard:account">
+        <div class="slds-p-horizontal_small">
+            <lightning-input
+                type="search"
+                label="Search Accounts"
+                value={searchKey}
+                onchange={handleSearch}
+            ></lightning-input>
+        </div>
+
+        <template if:true={isMobile}>
+            <p class="mobile-hint">Rotate your device to see all columns.</p>
+        </template>
+
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading"></lightning-spinner>
+        </template>
+
+        <template if:true={error}>
+            <div class="slds-text-color_error slds-p-around_small">{error}</div>
+        </template>
+
+        <div class="table-container">
+            <lightning-datatable
+                key-field="name"
+                data={accounts}
+                columns={columns}
+                hide-checkbox-column
+                sorted-by={sortBy}
+                sorted-direction={sortDirection}
+                onsort={handleSort}
+                onrowaction={handleRowAction}
+            ></lightning-datatable>
+        </div>
+
+        <div slot="footer">
+            <lightning-button label="Previous" onclick={handlePrevious} disabled={isFirstPage}></lightning-button>
+            <span class="slds-p-horizontal_small">Page {pageNumber} of {totalPages}</span>
+            <lightning-button label="Next" onclick={handleNext} disabled={isLastPage}></lightning-button>
+        </div>
+    </lightning-card>
+</template>
