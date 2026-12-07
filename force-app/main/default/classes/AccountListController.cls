@@ -41,9 +41,9 @@ public with sharing class AccountListController {
         return Database.countQuery('SELECT COUNT() FROM Account WHERE Name LIKE \'%' + searchKey + '%\'');
     }
 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static void deleteAccount(Id accountId) {
-        Account acc = [SELECT Id FROM Account WHERE Id = :accountId];
+        Account acc = [SELECT Id, name FROM Account WHERE Id = :accountId];
         delete acc;
     }
 
