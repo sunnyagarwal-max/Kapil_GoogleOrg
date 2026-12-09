@@ -10,3 +10,6 @@ If a handoff already answers the question or solves the same problem, reuse that
 working it out again: say which handoff it comes from (developer and date), then verify it still matches
 the current code. Only investigate further where the code has changed or the handoff does not cover the question.
 <!-- team-sync -->
+
+## PR code review tool (in progress)
+Plan and decisions for the automated PR review GitHub Action are in `docs/pr-code-review-plan.md`. Read it before working on that tool.
