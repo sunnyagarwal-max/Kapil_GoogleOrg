@@ -16,8 +16,6 @@ public with sharing class AccountListController {
             query += ' ORDER BY ' + sortBy + ' ' + sortDirection;
             query += ' LIMIT ' + PAGE_SIZE + ' OFFSET ' + (pageNumber * PAGE_SIZE);
 
-            System.debug('query'+ query);
-
             List<AccountWrapper> results = new List<AccountWrapper>();
             for (Account acc : Database.query(query)) {
                 AccountWrapper w = new AccountWrapper();
@@ -33,7 +31,6 @@ public with sharing class AccountListController {
             }
             return results;
         } catch (Exception queryException) {
-            System.debug('Error fetching accounts: ' + queryException.getMessage());
             throw new AuraHandledException('Unable to load accounts. Please try again or contact your administrator.');
         }
     }
