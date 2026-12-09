@@ -9,8 +9,15 @@
  **/
  
 public with sharing class GoogleAuth {
+// <<<<<<< dev
+// // <<<<<<< feature/accountListStory
 
-    /** Google consent screen URL. The browser is redirected here (not an Apex callout), so no Named Credential is used. */
+
+// //     /** Google consent screen URL. The browser is redirected here (not an Apex callout), so no Named Credential is used. */
+// // >>>>>>> dev
+// =======
+
+// >>>>>>> main
     private static final String AUTH_URL  = 'https://accounts.google.com/o/oauth2/v2/auth';
     /** Named Credential for Google's token endpoint (https://oauth2.googleapis.com/token). */
     private static final String TOKEN_ENDPOINT = 'callout:Google_Token';
