@@ -16,6 +16,9 @@ public with sharing class AccountListController {
             query += ' ORDER BY ' + sortBy + ' ' + sortDirection;
             query += ' LIMIT ' + PAGE_SIZE + ' OFFSET ' + (pageNumber * PAGE_SIZE);
 
+            System.debug('query '+ query);
+        
+
             List<AccountWrapper> results = new List<AccountWrapper>();
             for (Account acc : Database.query(query)) {
                 AccountWrapper w = new AccountWrapper();
