@@ -1,0 +1,5 @@
+.table-container {
+    min-height: 6rem;
+    max-height: 30rem;
+    overflow: auto;
+}

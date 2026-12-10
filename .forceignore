@@ -27,7 +27,14 @@ force-app/main/default/classes/GoogleAuth.cls
 force-app/main/default/classes/GoogleAuth.cls-meta.xml
 force-app/main/default/classes/AccountListController.cls
 force-app/main/default/classes/AccountListController.cls-meta.xml
+force-app/main/default/classes/GoogleGeminiService.cls
+force-app/main/default/classes/GoogleGeminiService.cls-meta.xml
 force-app/main/default/classes/AccountListControllerTest.cls
 force-app/main/default/classes/AccountListControllerTest.cls-meta.xml
 force-app/main/default/lwc/accountList
+force-app/main/default/classes/ContactListController.cls
+force-app/main/default/classes/ContactListController.cls-meta.xml
+force-app/main/default/classes/ContactListControllerTest.cls
+force-app/main/default/classes/ContactListControllerTest.cls-meta.xml
+force-app/main/default/lwc/contactList
 # <<< claude-review-deploy gate <<<

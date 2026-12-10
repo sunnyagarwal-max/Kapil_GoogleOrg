@@ -1,0 +1,46 @@
+<template>
+    <lightning-card title="Contacts" icon-name="standard:contact">
+        <div class="slds-p-horizontal_small slds-p-bottom_small">
+            <lightning-input
+                type="search"
+                label="Search Contacts"
+                placeholder="Search by name, email or account"
+                value={searchKey}
+                onchange={handleSearch}
+            ></lightning-input>
+        </div>
+
+        <template lwc:if={errorMessage}>
+            <div class="slds-text-color_error slds-p-around_small" role="alert">{errorMessage}</div>
+        </template>
+
+        <div class="table-container slds-is-relative">
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading contacts" size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={hasContacts}>
+                <lightning-datatable
+                    key-field="id"
+                    data={contacts}
+                    columns={columns}
+                    hide-checkbox-column
+                    sorted-by={sortedBy}
+                    sorted-direction={sortDirection}
+                    onsort={handleSort}
+                    onrowaction={handleRowAction}
+                ></lightning-datatable>
+            </template>
+
+            <template lwc:if={showEmptyState}>
+                <p class="slds-p-around_medium slds-text-align_center slds-text-color_weak">No contacts found.</p>
+            </template>
+        </div>
+
+        <div slot="footer" class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
+            <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={handlePrevious} disabled={isFirstPage}></lightning-button>
+            <span class="slds-p-horizontal_small">Page {pageNumber} of {totalPages} · {totalRecords} contacts</span>
+            <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right" onclick={handleNext} disabled={isLastPage}></lightning-button>
+        </div>
+    </lightning-card>
+</template>

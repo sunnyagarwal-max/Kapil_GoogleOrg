@@ -351,9 +351,104 @@
           "line": 5
         }
       ]
+    },
+    "force-app/main/default/classes/GoogleGeminiService.cls": {
+      "name": "GoogleGeminiService",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/GoogleGeminiService.cls",
+        "force-app/main/default/classes/GoogleGeminiService.cls-meta.xml"
+      ],
+      "reviewedAt": "2026-12-09T09:37:50.888Z",
+      "findings": [
+        {
+          "severity": "critical",
+          "title": "Google access tokens of all users are serialized to the client",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 105
+        },
+        {
+          "severity": "high",
+          "title": "canViewAll authorization is only advisory; all users are returned regardless",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 101
+        },
+        {
+          "severity": "high",
+          "title": "OAuth access tokens stored in a User custom field",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 105
+        },
+        {
+          "severity": "high",
+          "title": "Dynamic SOQL runs in system mode (no CRUD/FLS enforcement)",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 45
+        },
+        {
+          "severity": "high",
+          "title": "DML from LWC-supplied data does not enforce CRUD/FLS",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 69
+        },
+        {
+          "severity": "medium",
+          "title": "Admin check hard-codes the 'System Administrator' profile name",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 101
+        },
+        {
+          "severity": "medium",
+          "title": "updateMeetingTasks overwrites fields with null when keys are missing",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 60
+        },
+        {
+          "severity": "medium",
+          "title": "User search: no LIMIT, no USER_MODE, no blank-input guard, not cacheable",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 84
+        },
+        {
+          "severity": "medium",
+          "title": "Full User table scan with Long Text Area loaded into heap",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 105
+        },
+        {
+          "severity": "medium",
+          "title": "Meeting notes query has no LIMIT",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 43
+        },
+        {
+          "severity": "medium",
+          "title": "Blank status filter uses empty string instead of null",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 31
+        },
+        {
+          "severity": "medium",
+          "title": "Read-only getMeetingNotesTask is not cacheable",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 18
+        },
+        {
+          "severity": "medium",
+          "title": "Read-only getActiveUsersWithTokens is not cacheable",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 91
+        },
+        {
+          "severity": "medium",
+          "title": "No GoogleGeminiServiceTest included in the deployment",
+          "file": "force-app/main/default/classes/GoogleGeminiService.cls",
+          "line": 6
+        }
+      ]
     }
   },
-  "updatedAt": "2026-12-09T06:18:11.118Z",
+  "updatedAt": "2026-12-10T14:43:42.315Z",
   "reviewed": {
     "force-app/main/default/classes/MeetingNotesScheduler.cls": {
       "name": "MeetingNotesScheduler",
@@ -482,8 +577,8 @@
         "force-app/main/default/classes/GoogleGeminiService.cls-meta.xml"
       ],
       "hash": "a63b83c67576585babbb5242",
-      "reviewedAt": "2026-12-02T11:20:59.517Z",
-      "result": "baseline",
+      "reviewedAt": "2026-12-09T09:37:50.888Z",
+      "result": "blocked",
       "dismissed": []
     },
     "force-app/main/default/classes/GoogleGeminiServiceTest.cls": {
@@ -683,6 +778,35 @@
         "force-app/main/default/classes/AccountListController.cls-meta.xml"
       ],
       "since": "2026-12-09T06:18:11.117Z"
+    },
+    "force-app/main/default/classes/ContactListController.cls": {
+      "name": "ContactListController",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/ContactListController.cls",
+        "force-app/main/default/classes/ContactListController.cls-meta.xml"
+      ],
+      "since": "2026-12-10T14:43:15.503Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/classes/ContactListControllerTest.cls": {
+      "name": "ContactListControllerTest",
+      "type": "ApexClass",
+      "paths": [
+        "force-app/main/default/classes/ContactListControllerTest.cls",
+        "force-app/main/default/classes/ContactListControllerTest.cls-meta.xml"
+      ],
+      "since": "2026-12-10T14:43:15.503Z",
+      "neverReviewed": true
+    },
+    "force-app/main/default/lwc/contactList": {
+      "name": "contactList",
+      "type": "LightningComponentBundle",
+      "paths": [
+        "force-app/main/default/lwc/contactList"
+      ],
+      "since": "2026-12-10T14:43:42.314Z",
+      "neverReviewed": true
     }
   }
 }
