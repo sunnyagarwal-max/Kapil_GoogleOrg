@@ -4,10 +4,9 @@ import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import LightningConfirm from 'lightning/confirm';
 import getContacts from '@salesforce/apex/ContactListController.getContacts';
 import deleteContact from '@salesforce/apex/ContactListController.deleteContact';
+import { reduceError, recordUrl, totalPagesFor } from 'c/listUtils';
 
-const SEARCH_DELAY_MS = 300;
-
-// Datatable column fieldName -> sort key understood by ContactListController.
+// Datatable column fieldName -> sort key understood by ContactListService.
 const SORT_KEYS = {
     recordUrl: 'name',
     email: 'email',
@@ -55,7 +54,6 @@ export default class ContactList extends LightningElement {
     errorMessage;
 
     wiredContactsResult;
-    searchTimeout;
 
     get sortKey() {
         return SORT_KEYS[this.sortedBy] || 'name';
@@ -74,8 +72,8 @@ export default class ContactList extends LightningElement {
             // Wired data is read-only, so build new row objects.
             this.contacts = data.records.map((con) => ({
                 ...con,
-                recordUrl: `/lightning/r/Contact/${con.id}/view`,
-                accountUrl: con.accountId ? `/lightning/r/Account/${con.accountId}/view` : null
+                recordUrl: recordUrl('Contact', con.id),
+                accountUrl: recordUrl('Account', con.accountId)
             }));
             this.totalRecords = data.totalRecords;
             this.pageSize = data.pageSize;
@@ -84,13 +82,9 @@ export default class ContactList extends LightningElement {
         } else if (error) {
             this.contacts = [];
             this.totalRecords = 0;
-            this.errorMessage = this.reduceError(error);
+            this.errorMessage = reduceError(error);
             this.isLoading = false;
         }
-    }
-
-    disconnectedCallback() {
-        clearTimeout(this.searchTimeout);
     }
 
     get hasContacts() {
@@ -101,29 +95,10 @@ export default class ContactList extends LightningElement {
         return !this.isLoading && !this.errorMessage && !this.hasContacts;
     }
 
-    get totalPages() {
-        return Math.max(1, Math.ceil(this.totalRecords / this.pageSize));
-    }
-
-    get isFirstPage() {
-        return this.pageNumber <= 1 || this.isLoading;
-    }
-
-    get isLastPage() {
-        return this.pageNumber >= this.totalPages || this.isLoading;
-    }
-
     handleSearch(event) {
-        const value = event.target.value;
-        clearTimeout(this.searchTimeout);
-        // eslint-disable-next-line @lwc/lwc/no-async-operation
-        this.searchTimeout = setTimeout(() => {
-            if (value !== this.searchKey) {
-                this.isLoading = true;
-                this.pageNumber = 1;
-                this.searchKey = value;
-            }
-        }, SEARCH_DELAY_MS);
+        this.isLoading = true;
+        this.pageNumber = 1;
+        this.searchKey = event.detail.searchKey;
     }
 
     handleSort(event) {
@@ -141,7 +116,7 @@ export default class ContactList extends LightningElement {
     }
 
     handleNext() {
-        if (this.pageNumber < this.totalPages) {
+        if (this.pageNumber < totalPagesFor(this.totalRecords, this.pageSize)) {
             this.isLoading = true;
             this.pageNumber += 1;
         }
@@ -175,7 +150,7 @@ export default class ContactList extends LightningElement {
             }
             await refreshApex(this.wiredContactsResult);
         } catch (error) {
-            this.showToast('Error deleting contact', this.reduceError(error), 'error');
+            this.showToast('Error deleting contact', reduceError(error), 'error');
         } finally {
             this.isLoading = false;
         }
@@ -183,12 +158,5 @@ export default class ContactList extends LightningElement {
 
     showToast(title, message, variant) {
         this.dispatchEvent(new ShowToastEvent({ title, message, variant }));
-    }
-
-    reduceError(error) {
-        if (Array.isArray(error?.body)) {
-            return error.body.map((e) => e.message).join(', ');
-        }
-        return error?.body?.message || error?.message || 'Unknown error';
     }
 }

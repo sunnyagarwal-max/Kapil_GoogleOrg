@@ -1,13 +1,11 @@
 <template>
     <lightning-card title="Contacts" icon-name="standard:contact">
         <div class="slds-p-horizontal_small slds-p-bottom_small">
-            <lightning-input
-                type="search"
+            <c-list-search
                 label="Search Contacts"
                 placeholder="Search by name, email or account"
-                value={searchKey}
-                onchange={handleSearch}
-            ></lightning-input>
+                onsearch={handleSearch}
+            ></c-list-search>
         </div>
 
         <template lwc:if={errorMessage}>
@@ -37,10 +35,16 @@
             </template>
         </div>
 
-        <div slot="footer" class="slds-grid slds-grid_align-center slds-grid_vertical-align-center">
-            <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={handlePrevious} disabled={isFirstPage}></lightning-button>
-            <span class="slds-p-horizontal_small">Page {pageNumber} of {totalPages} · {totalRecords} contacts</span>
-            <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right" onclick={handleNext} disabled={isLastPage}></lightning-button>
+        <div slot="footer">
+            <c-list-paginator
+                page-number={pageNumber}
+                page-size={pageSize}
+                total-records={totalRecords}
+                record-label="contacts"
+                disabled={isLoading}
+                onprevious={handlePrevious}
+                onnext={handleNext}
+            ></c-list-paginator>
         </div>
     </lightning-card>
 </template>
