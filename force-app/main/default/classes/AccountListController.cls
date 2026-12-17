@@ -32,7 +32,6 @@ public with sharing class AccountListController {
             }
             return results;
         } catch (Exception queryException) {
-            System.debug('Error fetching accounts: ' + queryException.getMessage());
             throw new AuraHandledException('Unable to load accounts. Please try again or contact your administrator.');
         }
     }
@@ -42,9 +41,10 @@ public with sharing class AccountListController {
         return Database.countQuery('SELECT COUNT() FROM Account WHERE Name LIKE \'%' + searchKey + '%\'');
     }
 
-    @AuraEnabled(cacheable=true)
+    @AuraEnabled
     public static void deleteAccount(Id accountId) {
-        Account acc = [SELECT Id FROM Account WHERE Id = :accountId];
+        Account acc = [SELECT Id, name FROM Account WHERE Id = :accountId];
+        System.debug('acc '+ acc);
         delete acc;
     }
 
